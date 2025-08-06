@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <title>Estrai Video da VixSRC</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    input, button {
+      padding: 10px;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    #output {
+      margin-top: 20px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <h2>Estrai video da VixSRC.to</h2>
+  <input type="text" id="url" placeholder="Incolla il link di VixSRC" size="60">
+  <br>
+  <button onclick="estraiVideo()">Estrai</button>
+  <div id="output"></div>
+
+  <script>
+    async function estraiVideo() {
+      const url = document.getElementById('url').value;
+      document.getElementById('output').textContent = "Caricamento...";
+      const res = await fetch('/api/estrai?url=' + encodeURIComponent(url));
+      const data = await res.json();
+      document.getElementById('output').innerHTML = data.video ?
+        `<a href="${data.video}" target="_blank">🎬 Guarda Video</a><br><small>${data.video}</small>` :
+        `❌ Errore: ${data.error}`;
+    }
+  </script>
+</body>
+</html>
